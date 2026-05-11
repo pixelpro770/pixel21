@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pixel Pro - Final HD</title>
+    <script src="https://upload-widget.cloudinary.com/global/all.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #000; color: white; text-align: center; padding: 50px; }
+        .card { background: #111; padding: 30px; border-radius: 20px; display: inline-block; border: 1px solid #333; }
+        button { background: #0070f3; color: white; border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 18px; }
+        #result { margin-top: 30px; }
+        img { max-width: 100%; border-radius: 15px; box-shadow: 0 0 20px rgba(0,112,243,0.5); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Pixel <span style="color:#0070f3">Pro HD</span></h1>
+        <p>No more blurry photos. Instant AI Restore.</p>
+        <button id="upload_widget">📁 Upload & Auto-HD</button>
+        <div id="result"></div>
+    </div>
+
+<script>
+var myWidget = cloudinary.createUploadWidget({
+  cloudName: 'dnzcfwjqt', // Aapka confirm Cloud Name
+  uploadPreset: 'ml_default' // Iske liye Settings -> Upload mein 'Unsigned' preset banao
+}, (error, result) => { 
+    if (!error && result && result.event === "success") { 
+      let rawUrl = result.info.secure_url;
+      // Yahi hai wo "Magic Command" jo abhi aapne screenshot mein dekhi
+      let hdUrl = rawUrl.replace("/upload/", "/upload/e_upscale,q_auto:best,f_auto/");
+      
+      document.getElementById("result").innerHTML = `
+        <h3 style="color:#0070f3">✨ HD Result Ready!</h3>
+        <img src="${hdUrl}">
+        <p><a href="${hdUrl}" target="_blank" style="color:white">Download HD Image</a></p>
+      `;
+    }
+});
+document.getElementById("upload_widget").onclick = () => myWidget.open();
+</script>
+</body>
+</html>
+
